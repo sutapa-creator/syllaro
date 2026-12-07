@@ -2,6 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import { createCourse } from '@syllaro/course-schema';
 import type { Actions, PageServerLoad } from './$types';
 import { createSampleCourse } from '#lib/server/courses/sample-course.ts';
+import { coursePath } from '#lib/paths.ts';
 
 const MAX_TITLE_LENGTH = 200;
 
@@ -20,12 +21,12 @@ export const actions: Actions = {
 		}
 
 		const course = await locals.courses.save(createCourse({ title }));
-		redirect(303, `/courses/${course.id}`);
+		redirect(303, coursePath(course.id));
 	},
 
 	sample: async ({ locals }) => {
 		const course = await locals.courses.save(createSampleCourse());
-		redirect(303, `/courses/${course.id}`);
+		redirect(303, coursePath(course.id));
 	},
 
 	delete: async ({ request, locals }) => {

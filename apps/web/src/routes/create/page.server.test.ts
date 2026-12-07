@@ -46,7 +46,7 @@ describe('dashboard actions', () => {
 	test('create saves a course and opens it in the editor', async () => {
 		const location = await redirectOf(actions.create!(form({ title: '  Fire safety  ' })));
 
-		expect(location).toMatch(/^\/courses\/[A-Za-z0-9_-]+$/);
+		expect(location).toMatch(/^\/create\/courses\/[A-Za-z0-9_-]+$/);
 		expect((await listed()).map((c) => c.title)).toContain('Fire safety');
 	});
 

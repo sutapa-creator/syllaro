@@ -3,7 +3,28 @@
 /* Block editors live in a workspace package and use Tailwind classes too. */
 @source '../../../../packages/blocks/src';
 
+@theme {
+	/* The public site's look. The course builder keeps Tailwind's stone and teal. */
+	--font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+	--color-ink: #111110;
+	--color-paper: #f6f3ec;
+	--color-zest: #d9ff4a;
+	--color-coral: #ff6a3d;
+	--ease-swift: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html {
 	background-color: var(--color-stone-50);
 	color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }

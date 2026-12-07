@@ -7,6 +7,7 @@ import { createRequestClient } from './supabase/client.ts';
 import { createSupabaseCourseRepository } from './supabase/course-repository.ts';
 import { createSupabaseAssetStore } from './supabase/asset-store.ts';
 import { loadAccount } from './supabase/account.ts';
+import { APP_HOME, LOGIN_PATH, LOGOUT_PATH } from '../paths.ts';
 
 /** Read once at startup: Supabase if configured, otherwise local files for a single user. */
 const supabaseConfig = readSupabaseConfig(process.env);
@@ -44,12 +45,35 @@ export async function attachBackend(event: RequestEvent): Promise<void> {
 	event.locals.account = user ? await loadAccount(supabase, user.id) : { id: 'signed-out', plan: 'free' };
 }
 
-/** Pages anyone may open without signing in. */
+const isUnder = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`);
+
+function normalize(pathname: string): string {
+	try {
+		return decodeURIComponent(pathname).toLowerCase();
+	} catch {
+		return pathname.toLowerCase();
+	}
+}
+
+/**
+ * Pages anyone may open without signing in: the public site, sign-in and the email link.
+ * The course builder (`/create`) and its API (`/api`) need an account.
+ */
 export function isPublicPath(pathname: string): boolean {
-	return pathname === '/login' || pathname.startsWith('/auth/');
+	const path = normalize(pathname);
+	if (path === LOGIN_PATH) return true;
+	return !isUnder(path, APP_HOME) && !isUnder(path, '/api');
 }
 
 /** Only allows redirects to this site's own pages after sign-in. */
 export function safeRedirectTarget(value: string | null): string {
-	return value && value.startsWith('/') && !value.startsWith('//') && !value.startsWith('/\\') ? value : '/';
+	return value && value.startsWith('/') && !value.startsWith('//') && !value.startsWith('/\\') ? value : APP_HOME;
+}
+
+/** Addresses from before the builder moved to /create, so old bookmarks and emails still work. */
+export function legacyRedirect(pathname: string): string | null {
+	if (pathname === '/login') return LOGIN_PATH;
+	if (pathname === '/logout') return LOGOUT_PATH;
+	if (pathname.startsWith('/courses/')) return `${APP_HOME}${pathname}`;
+	return null;
 }

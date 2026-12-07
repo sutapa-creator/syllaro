@@ -3,10 +3,10 @@ import { expect, test, type Page } from '@playwright/test';
 import JSZip from 'jszip';
 
 async function createCourse(page: Page, title: string) {
-	await page.goto('/');
+	await page.goto('/create');
 	await page.getByLabel('Course title').fill(title);
 	await page.getByRole('button', { name: 'Create' }).click();
-	await expect(page).toHaveURL(/\/courses\/[A-Za-z0-9_-]+$/);
+	await expect(page).toHaveURL(/\/create\/courses\/[A-Za-z0-9_-]+$/);
 	await expect(page.getByLabel('Course title')).toHaveValue(title);
 }
 
@@ -59,9 +59,9 @@ test('a second tab cannot silently overwrite newer edits', async ({ page, contex
 });
 
 test('a wrong quiz answer does not reveal the right one', async ({ page }) => {
-	await page.goto('/');
+	await page.goto('/create');
 	await page.getByRole('button', { name: /sample course/ }).click();
-	await expect(page).toHaveURL(/\/courses\//);
+	await expect(page).toHaveURL(/\/create\/courses\//);
 	await page.getByRole('button', { name: 'Preview' }).click();
 	await expect(page).toHaveURL(/\/preview$/);
 

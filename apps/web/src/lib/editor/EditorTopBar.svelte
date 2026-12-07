@@ -13,6 +13,7 @@
 	} from '@lucide/svelte';
 	import type { EditorStore } from './editor-store.svelte.ts';
 	import type { ExportOption } from './types.ts';
+	import { APP_HOME, previewPath } from '#lib/paths.ts';
 
 	interface Props {
 		store: EditorStore;
@@ -64,7 +65,7 @@
 </script>
 
 <header class="flex h-14 shrink-0 items-center gap-2 border-b border-stone-200 bg-white px-3">
-	<a href="/" class="{iconButton} w-auto gap-1 px-2 text-sm" aria-label="Back to your courses">
+	<a href={APP_HOME} class="{iconButton} w-auto gap-1 px-2 text-sm" aria-label="Back to your courses">
 		<ChevronLeft size={18} /> <span class="hidden sm:inline">Courses</span>
 	</a>
 	<span class="h-6 w-px bg-stone-200"></span>
@@ -111,7 +112,7 @@
 		type="button"
 		class="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
 		disabled={isWorking}
-		onclick={() => saveThen(() => goto(`/courses/${store.course.id}/preview`))}><Eye size={15} /> Preview</button
+		onclick={() => saveThen(() => goto(previewPath(store.course.id)))}><Eye size={15} /> Preview</button
 	>
 	<details class="relative" bind:this={exportMenu}>
 		<summary

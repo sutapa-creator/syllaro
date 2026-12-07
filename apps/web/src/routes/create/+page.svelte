@@ -3,6 +3,8 @@
 	import { BookOpen, Eye, Pencil, Plus, Sparkles, Trash } from '@lucide/svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import { plural, timeAgo } from '#lib/format.ts';
+	import { coursePath, LOGOUT_PATH, newFromTemplatePath, previewPath } from '#lib/paths.ts';
+	import { TEMPLATES } from '#lib/templates/index.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -15,12 +17,12 @@
 <div class="min-h-screen bg-stone-50">
 	<header class="border-b border-stone-200 bg-white">
 		<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-			<Logo />
+			<a href="/" aria-label="Syllaro home"><Logo /></a>
 			<div class="flex items-center gap-3">
 				<span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800">Free while in early access</span>
 				{#if data.user}
 					<span class="hidden text-sm text-stone-600 sm:inline">{data.user.email}</span>
-					<form method="POST" action="/logout">
+					<form method="POST" action={LOGOUT_PATH}>
 						<button class="text-sm font-medium text-stone-700 underline-offset-2 hover:underline">Sign out</button>
 					</form>
 				{/if}
@@ -88,7 +90,7 @@
 			<ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each data.courses as course (course.id)}
 					<li class="group flex flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-xs transition hover:shadow-md">
-						<a href="/courses/{course.id}" class="flex-1">
+						<a href={coursePath(course.id)} class="flex-1">
 							<h2 class="font-semibold text-stone-900 group-hover:text-teal-800">{course.title}</h2>
 							{#if course.description}
 								<p class="mt-1 line-clamp-2 text-sm text-stone-600">{course.description}</p>
@@ -99,12 +101,12 @@
 						</p>
 						<div class="mt-4 flex items-center gap-2 border-t border-stone-100 pt-4">
 							<a
-								href="/courses/{course.id}"
+								href={coursePath(course.id)}
 								class="inline-flex items-center gap-1.5 rounded-md bg-stone-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-700"
 								><Pencil size={14} /> Edit</a
 							>
 							<a
-								href="/courses/{course.id}/preview"
+								href={previewPath(course.id)}
 								class="inline-flex items-center gap-1.5 rounded-md border border-stone-300 px-3 py-1.5 text-sm text-stone-700 hover:bg-stone-50"
 								><Eye size={14} /> Preview</a
 							>
@@ -133,5 +135,23 @@
 				</button>
 			</form>
 		{/if}
+
+		<section class="mt-12" aria-labelledby="templates-heading">
+			<div class="flex items-baseline justify-between">
+				<h2 id="templates-heading" class="font-semibold text-stone-900">Start from a template</h2>
+				<a href="/templates" class="text-sm text-stone-600 hover:text-teal-800">See them all</a>
+			</div>
+			<ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				{#each TEMPLATES as template (template.slug)}
+					<li>
+						<a href={newFromTemplatePath(template.slug)} class="flex items-center gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm hover:border-stone-400">
+							<span class="size-2.5 shrink-0 rounded-full" style="background: {template.accent}"></span>
+							<span class="min-w-0 flex-1 truncate font-medium text-stone-900">{template.title}</span>
+							<span class="text-stone-500">{template.minutes} min</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
 	</main>
 </div>
