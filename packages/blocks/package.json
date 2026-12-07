@@ -1,0 +1,42 @@
+{
+	"name": "@syllaro/blocks",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		},
+		"./editor": {
+			"types": "./src/editor-registry.ts",
+			"svelte": "./src/editor-registry.ts",
+			"default": "./src/editor-registry.ts"
+		},
+		"./player": {
+			"types": "./src/player-registry.ts",
+			"svelte": "./src/player-registry.ts",
+			"default": "./src/player-registry.ts"
+		}
+	},
+	"scripts": {
+		"check": "svelte-check --tsconfig ./tsconfig.json"
+	},
+	"dependencies": {
+		"@syllaro/course-schema": "workspace:*",
+		"@tiptap/core": "^3.35.1",
+		"@tiptap/pm": "^3.35.1",
+		"@tiptap/starter-kit": "^3.35.1",
+		"dompurify": "^3.5.0",
+		"zod": "^4.6.7",
+		"@lucide/svelte": "^1.85.0"
+	},
+	"devDependencies": {
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"jsdom": "^31.0.1"
+	},
+	"peerDependencies": {
+		"svelte": "^5.0.0"
+	}
+}

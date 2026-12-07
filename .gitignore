@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+.svelte-kit/
+.turbo/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+
+# Local course data (see SYLLARO_DATA_DIR in the README)
+apps/web/data/
+
+# Environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Vercel build output and CLI link
+.vercel

@@ -1,0 +1,26 @@
+{
+	"name": "syllaro",
+	"version": "0.1.0",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@10.33.2",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"start": "pnpm --filter @syllaro/web start",
+		"check": "turbo run check",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"test:e2e": "pnpm --filter @syllaro/web test:e2e"
+	},
+	"devDependencies": {
+		"@vitest/coverage-v8": "^5.1.2",
+		"turbo": "^2.11.13",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
+	}
+}

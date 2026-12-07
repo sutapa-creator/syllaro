@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+/* Block editors live in a workspace package and use Tailwind classes too. */
+@source '../../../../packages/blocks/src';
+
+html {
+	background-color: var(--color-stone-50);
+	color-scheme: light;
+}
