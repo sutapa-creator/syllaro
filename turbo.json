@@ -4,8 +4,8 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
-			"outputs": ["dist/**", "build/**", ".vercel/output/**"],
-			"env": ["VERCEL"]
+			"outputs": ["dist/**", "build/**", ".vercel/output/**", ".svelte-kit/cloudflare/**", ".wrangler/deploy/**"],
+			"env": ["VERCEL", "WORKERS_CI", "SYLLARO_ADAPTER"]
 		},
 		"dev": {
 			"dependsOn": ["^build"],

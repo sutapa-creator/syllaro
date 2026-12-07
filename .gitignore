@@ -24,3 +24,8 @@ apps/web/data/
 
 # Vercel build output and CLI link
 .vercel
+
+# Cloudflare (Wrangler) local state and secrets
+.wrangler/
+.dev.vars*
+!.dev.vars.example

@@ -1,0 +1,13 @@
+// Cloudflare Workers settings, used only when building for Cloudflare
+// (SYLLARO_ADAPTER=cloudflare, or automatically inside Cloudflare Workers Builds).
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Must match the Worker's name in the Cloudflare dashboard.
+	"name": "syllaro",
+	"compatibility_date": "2026-12-01",
+	// Lets the server code use Node APIs and read settings through process.env.
+	"compatibility_flags": ["nodejs_compat"],
+	// Keep the variables set in the dashboard (Settings > Variables and Secrets) on every deploy.
+	"keep_vars": true,
+	"observability": { "enabled": true }
+}

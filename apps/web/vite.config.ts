@@ -1,8 +1,22 @@
 import tailwindcss from '@tailwindcss/vite';
+import cloudflareAdapter from '@sveltejs/adapter-cloudflare';
 import nodeAdapter from '@sveltejs/adapter-node';
 import vercelAdapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+
+/**
+ * Picks where the build will run:
+ * - Cloudflare: Workers Builds sets WORKERS_CI=1, or set SYLLARO_ADAPTER=cloudflare yourself.
+ * - Vercel: Vercel sets VERCEL=1 while it builds.
+ * - Anywhere else: a plain Node server (`pnpm start`).
+ */
+function pickAdapter() {
+	const target = process.env.SYLLARO_ADAPTER?.trim().toLowerCase();
+	if (target === 'cloudflare' || (!target && process.env.WORKERS_CI)) return cloudflareAdapter();
+	if (target === 'vercel' || (!target && process.env.VERCEL)) return vercelAdapter();
+	return nodeAdapter();
+}
 
 export default defineConfig({
 	plugins: [
@@ -13,8 +27,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			// Vercel sets VERCEL=1 while it builds; everywhere else this stays a plain Node server.
-			adapter: process.env.VERCEL ? vercelAdapter() : nodeAdapter()
+			adapter: pickAdapter()
 		})
 	],
 	ssr: {

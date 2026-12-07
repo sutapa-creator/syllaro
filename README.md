@@ -67,6 +67,19 @@ A hosted copy needs Supabase, because Vercel has no lasting disk and the app mus
 
 The build switches to `@sveltejs/adapter-vercel` on its own when `VERCEL` is set; local builds still produce the Node server. On Vercel the `Host` check is skipped (Vercel only routes the project's own domains to it) and `HOST`, `ORIGIN`, `ALLOWED_HOSTS` and `BODY_SIZE_LIMIT` aren't needed. Vercel limits a request to 4.5 MB, so image uploads are capped at 4 MB, and a very old course with many embedded images may be too large to save until its images are re-uploaded.
 
+### Hosting on Cloudflare Workers
+
+Like Vercel, a Cloudflare copy needs Supabase (Workers have no lasting disk). Without `SUPABASE_URL` and `SUPABASE_ANON_KEY` the public site still works, but `/create` shows a setup message.
+
+1. Set up Supabase as above, with `https://syllaro.<your-subdomain>.workers.dev/auth/confirm` (and any custom domain) as a redirect URL.
+2. In Cloudflare, go to **Workers & Pages > Create > Import a repository** and pick this repository. Name the Worker `syllaro` (it must match `name` in `apps/web/wrangler.jsonc`). Leave the root directory empty, and set:
+   - Build command: `pnpm turbo run build --filter=@syllaro/web`
+   - Deploy command: `cd apps/web && npx wrangler deploy`
+   - Build variable: `NODE_VERSION` = `22`
+3. In the Worker's **Settings > Variables and Secrets**, add `SUPABASE_URL` and `SUPABASE_ANON_KEY`, then redeploy.
+
+Workers Builds sets `WORKERS_CI`, which switches the build to `@sveltejs/adapter-cloudflare`; to build for Cloudflare elsewhere, set `SYLLARO_ADAPTER=cloudflare`. On Cloudflare the `Host` check is skipped, and `HOST`, `ORIGIN`, `ALLOWED_HOSTS` and `BODY_SIZE_LIMIT` aren't needed.
+
 To test a SCORM export against a real LMS, upload the zip to [SCORM Cloud](https://cloud.scorm.com/) (free tier).
 
 ## How it's organised
